@@ -1,5 +1,4 @@
 allowBuilds:
-  'core-js': false
-  'protobufjs': true
+  'esbuild': true
   'sharp': true
   'unrs-resolver': true

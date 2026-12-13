@@ -17,7 +17,7 @@ Run `pnpm test` for the agent policy tests. Use `pnpm run build`, linting, and a
 
 ## Coding Style & Naming Conventions
 
-Use TypeScript and functional React components. Follow the existing Prettier configuration: two-space indentation, no semicolons, single quotes, and trailing commas. Prettier's Tailwind plugin sorts utility classes automatically; do not manually fight its ordering. Name React component files in the existing camelCase style (for example, `themeSwitcher.tsx`), utility modules with lowercase hyphenated names where established (`mongo-client.ts`), and route handlers as `route.ts`. Use the `@/` import alias for repository-root imports when it improves clarity.
+Use TypeScript and functional React components. Follow the existing Prettier configuration: two-space indentation, no semicolons, single quotes, and trailing commas. Prettier's Tailwind plugin sorts utility classes automatically; do not manually fight its ordering. Name React component files in the existing camelCase style (for example, `themeSwitcher.tsx`), utility modules with lowercase hyphenated names where established (`db.ts`), and route handlers as `route.ts`. Use the `@/` import alias for repository-root imports when it improves clarity.
 
 ## Commit & Pull Request Guidelines
 
@@ -25,7 +25,7 @@ Recent commits use short, imperative lowercase subjects such as `fix build`, `up
 
 ## Configuration & Security
 
-Keep credentials and analytics/database connection strings out of source control. Put local secrets in ignored environment files and document any new required variable in the pull request description. Review changes to `lib/mongo-client.ts`, PostHog providers, and API routes carefully because they interact with external services.
+Keep credentials and analytics/database connection strings out of source control. Put local secrets in ignored environment files and document any new required variable in the pull request description. Review changes to `lib/db.ts`, database migrations, and API routes carefully because they interact with external services.
 
 ## UI SDK
 

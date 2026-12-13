@@ -5,6 +5,14 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -14,7 +22,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run ci
+      - name: Check the user API against local PostgreSQL
         env:
-          NEXT_PUBLIC_POSTHOG_KEY: phc_ci_dummy
-          NEXT_PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
-          MONGO_CONNECTION_STRING: mongodb://localhost:27017/test
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
+        run: |
+          pnpm db:migrate
+          pnpm start -H 127.0.0.1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:3000/
+          node --test tests/user-api.integration.mjs
