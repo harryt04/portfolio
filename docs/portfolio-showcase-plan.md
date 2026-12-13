@@ -372,7 +372,7 @@ The work is complete when:
 - the deployed landing still feels like the original noise-free digital business card;
 - the portrait and all original copy remain present;
 - `My work` appears as one of four uniform icon actions;
-- `/work` renders all ten approved public projects without calling GitHub or MongoDB;
+- `/work` renders all ten approved public projects without calling GitHub or the database;
 - desktop shows the C1 equal-card grid and mobile shows the approved single-column layout;
 - live previews are current, lazy, non-interactive, failure-tolerant, and do not mount ten apps on mobile;
 - Platter and Blockparty show a clean disabled state until their HTTPS endpoints are repaired;

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { Inter as FontSans } from 'next/font/google'
 
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+
 import './globals.css'
 
 import { AgentBridge } from '@/components/custom/agentBridge'
 import { cn } from '@/lib/utils'
-import { PostHogProvider } from '@/providers/posthogProvider'
 import { ThemeProvider } from '@/providers/themeProvider'
 
 const fontSans = FontSans({ subsets: ['latin'], variable: '--font-inter' })
@@ -29,17 +31,17 @@ export default function RootLayout({
         )}
       >
         <AgentBridge />
-        <PostHogProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-            storageKey="harryt-portfolio-theme"
-          >
-            {children}
-          </ThemeProvider>
-        </PostHogProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+          storageKey="harryt-portfolio-theme"
+        >
+          {children}
+        </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
